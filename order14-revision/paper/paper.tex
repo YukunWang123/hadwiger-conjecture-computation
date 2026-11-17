@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ch}{\chi}
+\title{Searching for a Smallest Counterexample to Hadwiger's Inequality\\\large Structural Reductions and Computation at Order Fourteen}
+\author{Yukun Wang}
+\date{17 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the smallest order of a graph whose chromatic number exceeds its Hadwiger number. Structural reductions restrict a possible counterexample through order fourteen to a 7-contraction-critical graph of order thirteen or fourteen. At order fourteen, the search uses 51--55 edges, independence number three, and a connected complement of degrees two through six. The reported 32,768-partition run produces 206 pairwise nonisomorphic graphs. Re-filtering the external order-thirteen catalogue with the corrected edge window 47--50 gives 56 graphs. We supply fresh $K_7$-minor models for all 262 records, and independently verify their certificates and edge-7-criticality. We justify the intended prefix pruning rules and identify the outstanding implementation requirements. The conclusion for every graph of order at most fourteen, and hence $n_0\ge15$, remains conditional on coverage by the production generator and completeness of the external order-thirteen catalogue.
+\end{abstract}
+\section{Introduction}
+For a finite simple graph $G$, let $h(G)$ be the largest integer $t$ for which $K_t$ is a minor of $G$. Hadwiger's inequality is
+\begin{equation}\ch(G)\le h(G).\label{ineq}\end{equation}
+Our central question is the order of a smallest counterexample. We write
+\[n_0=\min\{|V(G)|:\ch(G)>h(G)\},\]
+with $n_0=\infty$ if there is no counterexample. A verified counterexample of order $N$ gives the upper bound $n_0\le N$. Conversely, exhaustively excluding counterexamples through order $N$ gives the lower bound $n_0\ge N+1$. Finding no counterexample in a generated subset gives the latter conclusion only when that subset is proved to cover every necessary case.
+
+The September 2026 preprint announcing a counterexample~\cite{openai} motivates this small-order question independently of the unrestricted conjecture. We concentrate on order fourteen. The classical positive results through chromatic number six~\cite{rst}, together with structural results on critical graphs, leave only chromatic number seven at orders thirteen and fourteen.
+
+The mathematical reductions, finite output checks, and generation coverage are treated separately. Theorem~\ref{conditional} states the outstanding coverage assumptions. The data, complete branch-set certificates, independent verifier, reproducible filtering scripts and this LaTeX source are maintained at\footnote{The repository is currently private; access must be granted by the owner. The verification package is available there, but the full historical production source and its dependencies have not yet been assembled.}
+\begin{center}\url{https://github.com/YukunWang123/hadwiger-conjecture-computation}\end{center}
+under \texttt{order14-revision/}.
+
+\section{Preliminaries and the minimal-counterexample reduction}
+All graphs are finite, simple and undirected. We use $n(G)$ and $e(G)$ for the numbers of vertices and edges, $\delta(G)$ and $\Delta(G)$ for the extreme degrees, $\alpha(G)$ for the independence number, and $\kappa(G)$ for vertex-connectivity. Write $J=\overline G$ for the complement. A $K_t$-minor model consists of $t$ nonempty, pairwise disjoint connected vertex sets, with an edge between every pair of sets. These sets are called branch sets.
+
+A graph is edge-$k$-critical if $\ch(G)=k$ and $\ch(G-e)=k-1$ for every edge $e$. We call it $k$-contraction-critical if every proper minor is $(k-1)$-colourable and $\ch(G)=k$. The join $G_1\vee G_2$ adds all edges between its two factors.
+
+\begin{theorem}[Minimal-counterexample reduction]\label{reduction}
+If \eqref{ineq} fails at order at most fourteen, it fails for a noncomplete, 7-connected graph $G$ of order thirteen or fourteen whose complement is connected and whose every proper minor is 6-colourable.
+\end{theorem}
+\begin{proof}
+Choose a minor-minimal counterexample $G$ and put $k=\ch(G)$. Every proper minor $H$ satisfies \eqref{ineq}. If $\ch(H)\ge k$, then $K_k$ is a minor of $H$ and hence of $G$, a contradiction. Thus every proper minor is $(k-1)$-colourable. The known cases through six colours give $k\ge7$.
+
+Suppose that $\overline G$ is disconnected, with component vertex sets $V_1,\ldots,V_s$, where $s\ge2$. Then, setting $G_i=G[V_i]$, we have
+\[G=G_1\vee\cdots\vee G_s,\qquad \ch(G)=\sum_i\ch(G_i).\]
+Each $G_i$ is a proper induced subgraph and satisfies \eqref{ineq}. Combine complete-minor models in the factors: all branch sets in distinct factors are adjacent because all cross-edges are present. This produces a $K_k$ minor in $G$, a contradiction. Therefore $\overline G$ is connected.
+
+The graph $G$ is also vertex-colour-critical. Gallai's order bound, stated as Corollary~2 of Stehl\'{i}k~\cite{stehlik}, gives $n(G)\ge2k-1$. Since $n(G)\le14$ and $k\ge7$, we have $k=7$ and $n(G)\in\{13,14\}$. A complete graph is not a counterexample. Mader's connectivity theorem~\cite{connectivity}, in the precise formulation of Rolek--Song~\cite[Theorem~1.8]{roleksong}, gives $\kappa(G)\ge7$.
+\end{proof}
+\begin{corollary}Every graph on at most twelve vertices satisfies \eqref{ineq}.\end{corollary}
+\begin{proof}The minor selected in Theorem~\ref{reduction} cannot have more vertices than the original graph.\end{proof}
+Mader's extremal theorem~\cite{mader}, as stated in~\cite[Theorem~2.1]{roleksong}, and 7-connectivity give, for any graph in Theorem~\ref{reduction},
+\begin{equation}e(G)\le5n(G)-15,\qquad\delta(G)\ge7.\label{density}\end{equation}
+
+\subsection{The order-thirteen computation}
+At order thirteen, the Stiebitz--Toft high-degree result~\cite{stiebitz} gives at least three vertices of degree at least eight. Together with $\delta(G)\ge7$, this yields
+\[2e(G)\ge13\cdot7+3=94,\qquad 47\le e(G)\le50.\]
+The particular high-degree assertion is also recorded explicitly in Kawarabayashi--Toft~\cite[Section~2, p.~331, assertion (D)]{kt}; this is a labelled assertion, not a theorem number.
+
+We downloaded the McKay--Lalonde edge-7-critical catalogue~\cite{catalogue,lalonde} again and checked its SHA-256 against the previously recorded value. The file contains 25,355 records. Applying only the edge window leaves 8,989 records; imposing $\delta(G)\ge7$ leaves 56. Repeating the old 46--50 filter gives 57: the sole removed record has 46 edges, twelve vertices of degree seven and one of degree eight. Its one-based catalogue row is 10,027. Thus the numerical correction is a rerun of the filter, not an assumed change in the total.
+\begin{center}\begin{tabular}{rrrr}\toprule
+Edges&Catalogue records&Minimum degree at least 7&Verified $K_7$ models\\\midrule
+47&59&2&2\\
+48&590&17&17\\
+49&888&15&15\\
+50&7,452&22&22\\\midrule
+Total&8,989&56&56\\\bottomrule
+\end{tabular}\end{center}
+All 56 selected records are pairwise nonisomorphic, edge-7-critical, and have independently checked $K_7$ models with branch sets of size at most two. The scripts and certificates establish these finite claims. Completeness of the external catalogue is retained as a premise; this revision does not rerun its generation.
+
+\section{Necessary restrictions at order fourteen}
+Throughout this section $G$ is a hypothetical fourteen-vertex graph from Theorem~\ref{reduction}, and $J=\overline G$.
+\begin{proposition}[Edge window]\label{window}
+$51\le e(G)\le55$ and $36\le e(J)\le40$.
+\end{proposition}
+\begin{proof}
+Stiebitz and Toft~\cite{stiebitz} (see also~\cite[Section~2, p.~331, assertion (D)]{kt} for $k=7$) show that a noncomplete $k$-contraction-critical graph has at least $k-4$ vertices of degree at least $k+1$. Hence the degree sum is at least $14\cdot7+3=101$, and, being even, at least 102. The upper bound follows from \eqref{density}; finally $e(J)=91-e(G)$.
+\end{proof}
+\begin{lemma}\label{nok6}The graph $G$ contains no $K_6$, so $\alpha(J)\le5$.\end{lemma}
+\begin{proof}
+If $Q$ is a six-vertex clique, 7-connectivity implies that $G-Q$ is connected. Every vertex of $Q$ has a neighbour outside $Q$, since its degree is at least seven. Contract $G-Q$ to one branch set and use the vertices of $Q$ as the other six to obtain a $K_7$ minor.
+\end{proof}
+\begin{lemma}\label{balanced}
+For each vertex $v$, $G-v$ has a six-colouring with class sizes $(3,2,2,2,2,2)$. Consequently $J-v$ has a spanning subgraph $K_3+5K_2$.
+\end{lemma}
+\begin{proof}
+Stehl\'{i}k's Theorem~1~\cite{stehlik} gives a six-colouring of $G-v$ with at least two vertices in every class. The thirteen vertices force the stated sizes. Each colour class is a clique in the complement.
+\end{proof}
+\begin{proposition}\label{alpha}We have $\alpha(G)=3$; equivalently, $J$ contains a triangle and is $K_4$-free.\end{proposition}
+\begin{proof}
+Lemma~\ref{balanced} gives $\alpha(G)\ge3$. Suppose that $I$ is an independent four-set and let $H=G-I$. Criticality gives $\ch(H)\le6$, whereas a five-colouring would extend to a six-colouring of $G$. Thus $H$ contains a 6-critical subgraph $C$, of order $r\le10$. The case $r=6$ contradicts Lemma~\ref{nok6}; no 6-critical graph has order seven. For completeness, the latter fact follows since minimum degree five makes its complement on seven vertices a matching: chromatic number six would require exactly one matching edge, leaving a $K_6$ proper subgraph.
+
+Thus $r\in\{8,9,10\}$. Gallai's bound (Theorem~1 in~\cite{kostochka}) gives
+\[e(C)\ge\frac{5r+(r-6)(12-r)}2-1,
+\]
+The corresponding values are $23,26,28$, respectively. Set $q=10-r$. Each vertex of $V(H)\setminus V(C)$ has degree at least three in $H$, so
+\[e(H)\ge e(C)+3q-\binom q2\ge28.\]
+Since $I$ is independent, $e(G)=e(H)+\sum_{v\in I}d_G(v)\ge28+28=56$, contradicting Proposition~\ref{window}.
+\end{proof}
+\begin{proposition}\label{degrees}Every vertex of $J$ has degree between two and six.\end{proposition}
+\begin{proof}
+The upper bound follows from $d_J(v)=13-d_G(v)$. If a vertex of $J$ is isolated, deleting any other vertex leaves it isolated; if it has a unique neighbour, deleting that neighbour does so. Both contradict the spanning subgraph in Lemma~\ref{balanced}.
+\end{proof}
+
+\section{Generation and the three pruning components}
+We generate $J$ by adding vertices while keeping all adjacencies among existing vertices fixed. The corresponding original-graph prefix is $G_r=\overline{J_r}$. The native order, edge, degree and final connectedness restrictions are imposed by \texttt{geng}. The three components below describe the additional mathematical rejection conditions, with the forbidden configurations grouped together.
+\subsection{Forbidden configurations}
+We reject a prefix containing a $K_4$ or an independent six-set in $J_r$. Propositions~\ref{alpha} and Lemma~\ref{nok6} justify these tests. Such configurations persist in all descendants, because old adjacencies never change. Once a parent has passed, any newly created forbidden configuration must contain the new vertex; this permits incremental tests. The native \texttt{-k} option also enforces $K_4$-freeness.
+\subsection{Induced-prefix connectivity}
+\begin{lemma}\label{prefix}
+If $G$ is 7-connected on fourteen vertices and $|U|=r\ge8$, then $\kappa(G[U])\ge r-7$.
+\end{lemma}
+\begin{proof}
+A separating set of size less than $r-7$ in $G[U]$, together with the $14-r$ vertices outside $U$, would separate $G$ using fewer than seven vertices.
+\end{proof}
+We therefore reject a prefix for which $\kappa(G_r)<r-7$. This test concerns $G_r$, not $J_r$. A disconnected complement prefix can become connected after augmentation, so connectedness of $J$ is imposed only on the completed graph.
+\subsection{Chromatic criticality}
+Every graph in Theorem~\ref{reduction} is edge-7-critical. Indeed, $G-e$ is six-colourable because it is a proper minor, and cannot be five-colourable because restoring one edge increases the chromatic number by at most one.
+
+The production documentation describes applying Lalonde's routines~\cite{lalonde} to a separate buffer for $G_r$, while \texttt{geng} stores $J_r$. The available bridge confirms separate-buffer complementation for output, but does not contain the production definitions of \texttt{research\_prune} or \texttt{research\_preprune}. Consequently the following argument justifies the mathematical tests and specifies their implementation obligations; it does not certify the missing callback bodies.
+
+Let $N$ be the final order, $k$ the target chromatic number, and $H=G[U]$ a prefix of order $r<N$ of an edge-$k$-critical graph with no isolated vertices. Then
+\begin{equation}
+k-(N-r)\le\chi(H)\le k-1,\qquad d_H(v)+(N-r)\ge k-1\quad(v\in U).
+\label{critical-prefix}
+\end{equation}
+The lower chromatic bound follows by extending a colouring with a separate colour for each omitted vertex. The upper bound follows from vertex-criticality: deleting any vertex deletes an incident edge, and hence leaves a $(k-1)$-colourable subgraph. The degree bound follows from $\delta(G)\ge k-1$. In particular, when $r=N-1$, the prefix has chromatic number exactly $k-1$.
+
+For any edge $uv$ of $G$, every $(k-1)$-colouring of $G-uv$ assigns the same colour to $u$ and $v$; otherwise it colours $G$. It therefore induces a $(k-1)$-colouring of $G/uv$. Thus any prefix contraction $H/uv$ must also be $(k-1)$-colourable. Rejecting an uncolourable prefix contraction is sound for edge-critical completions, without assuming full contraction-criticality.
+
+At the last augmentation, write $G=H+x$ and $S=N_G(x)\cap V(H)$. The upstream \texttt{PREPRUNE} uses two kinds of cached colouring information:
+\begin{enumerate}
+\item If a colour class $A$ occurring in a $(k-1)$-colouring of $H$ is disjoint from $S$, that colouring extends to $G$ by giving $x$ its colour. Rejecting $G$ is sound. Storing only some such classes weakens this test but does not make it unsound.
+\item For a selected edge $uv\in E(H)$, lift all $(k-1)$-colourings of $H/uv$ to $V(H)$, so that $u,v$ have the same colour. If no class in any lifted colouring avoids $S$, then $G/uv$ is not $(k-1)$-colourable, contradicting edge-criticality. This negative test requires an exhaustive colouring list. A truncated list cannot justify rejection. The examined upstream code discards an overflowing list from this test.
+\end{enumerate}
+At a leaf, exact non-$(k-1)$-colourability and $(k-1)$-colourability after every edge deletion establish edge-$k$-criticality: restoring one edge raises the chromatic number by at most one.
+
+These arguments require each stored class to belong to the actual parent in its current labelling, correctly lifted contraction vertices, and exact colouring decisions. Parent caches must be rebuilt or checked after backtracking and before either callback uses them. The cached base clique and chromatic number at depth $N-2$ have the same requirement. A compile-time flag named \texttt{CRIT\_VERIFY\_STATE} is not itself evidence that these invariants hold in the production executable.
+
+\subsection{Canonical generation and production parameters}
+We use the canonical construction-path machinery of nauty~\cite{nauty}. For $i=0,\ldots,32767$, the production command is
+\begin{quote}\small\ttfamily
+Hadwiger\_Gencrit\_CHI7.exe --crit -k -c -d2 -D6\\
+14 36:40 i/32768 part\_i.g6
+\end{quote}
+The edge and degree windows refer to $J$, while output records encode $G$. The target chromatic number is seven and the independent-set exclusion in $J$ has size six. We use 64-bit adjacency rows. The wrapper checks forbidden configurations, prefix connectivity, and criticality-related conditions. The source configuration includes parent-state checking through \texttt{CRIT\_VERIFY\_STATE}.
+
+Here is a sufficient coverage argument for the intended search. Fix $G\in\mathcal T_{14}$. An unmodified complete canonical generator has a construction path to a representative of $\overline G$. Every induced prefix along that path satisfies the forbidden-configuration and prefix-connectivity tests. It also satisfies \eqref{critical-prefix}, the prefix-contraction test, and the last-augmentation colouring tests just proved. Complementation commutes with induced restriction and vertex relabelling. Therefore, if the wrapper implements exactly these sound tests, preserves \texttt{geng}'s graph and canonical state, and uses the correct parent caches, no prefix on this path is removed. The standard partition union then retains a representative of $G$.
+
+This argument isolates what is missing: correspondence of every actual rejection to a sound test, correct callback timing and cache lifetimes, and a reproducible link from audited source to the production binary. The available bridge and summaries do not establish these hypotheses. In particular, replacing the production callbacks with newly written safe code would require a new enumeration; it would not retroactively certify the 206-record run.
+
+\subsection{Small-Scale Test on Nine-Vertex Graphs}
+The supplied historical test report records a nine-vertex analogue with target chromatic number four and five partitions. The reference universe consists of all 274,668 nonisomorphic nine-vertex graphs. The test profile requires the search complement $J$ to be connected, have 20--22 edges, degrees 3--5, and contain neither a $K_4$ nor an independent four-set; the target graph has connectivity at least two. That report compares canonicalized output sets with independently filtered reference sets, both with and without criticality.
+\begin{center}\begin{tabular}{lrr}\toprule
+Family&Output&Reference\\\midrule
+All nine-vertex graphs&274,668&274,668\\
+Structural restrictions&517&517\\
+Structural restrictions and criticality&11&11\\\bottomrule
+\end{tabular}\end{center}
+The report records empty missing and extra sets in both comparisons. These historical generator tests were not rerun in this revision. This tests partition union, complementation and pruning on a complete smaller universe. It does not prove completeness of the order-fourteen implementation.
+
+\section{Computational results}
+\subsection{The current run}
+The supplied historical run summary records completion of all 32,768 partitions, with no missing, duplicate or invalid partition identifiers. Two servers processed 16,384 partitions each, producing 91 and 115 records. There were 101 nonempty partitions and 206 records in total, with no identical duplicate records.
+\begin{center}\begin{tabular}{lr}\toprule
+Quantity&Value\\\midrule
+Completed partitions&32,768\\
+Nonempty partitions&101\\
+Output graphs&206\\
+Sum of partition durations (seconds)&76,021,644.80\\
+Sum of generator CPU times (seconds)&76,019,861.71\\\bottomrule
+\end{tabular}\end{center}
+These time sums are accumulated over partitions, not calendar elapsed time. The summary records the same executable identity for both servers; the original binary and individual partition logs were not available for a fresh audit. We give the SHA-256 values in Appendix~\ref{identities} to distinguish this experiment precisely.
+
+The callback statistics count visits, including intermediate prefixes and both callback types. An admitted callback need not be a final output graph. Native generator rejections before the custom routines are outside these counts.
+\begin{center}\begin{tabular}{lr}\toprule
+Callback outcome&Visits\\\midrule
+Connectivity rejection&811,636,402\\
+Criticality or colouring rejection&550,514,982,449\\
+Forbidden-configuration rejection&144,654,702\\
+Admitted&386,491,029,473\\\midrule
+Total&937,962,303,026\\\bottomrule
+\end{tabular}\end{center}
+
+\subsection{Properties of the generated graphs}
+In this revision we independently parsed the 206 graph6 records and reran the graph-property checks with a standard-library Python verifier. All have order fourteen, 51--55 edges, degrees 7--11, connected complements, independence number three, and no $K_6$ subgraph. All are 7-connected, so Lemma~\ref{prefix} also gives every required induced-subgraph connectivity inequality. Exact colouring checks establish chromatic number seven, and deletion of each edge leaves a six-colourable graph. Pairwise isomorphism checks within degree-sequence classes show that the 206 graphs are pairwise nonisomorphic.
+\begin{center}\begin{tabular}{rrrr}\toprule
+Edges&Graphs&Edge-7-critical&With $K_7$ minor\\\midrule
+53&6&6&6\\
+54&30&30&30\\
+55&170&170&170\\\midrule
+Total&206&206&206\\\bottomrule
+\end{tabular}\end{center}
+
+\subsection{Complete-minor models}
+We constructed fresh $K_7$ models for all 56 order-thirteen graphs and all 206 order-fourteen outputs by searching for seven mutually adjacent, disjoint branch sets, each a singleton or an edge. This restricted search succeeded for every record; it is not an exhaustive test for arbitrary complete minors. We then checked nonemptiness, disjointness, connectivity within each set, and all 21 pairwise adjacency conditions directly in the original graph. Positive models suffice for these results; we make no inference of nonexistence from a failed search.
+
+The first graph6 record is
+\begin{center}\verb!M~|{{[N@{F}BXNwV?!\end{center}
+% First graph6 record: M~|{{[N@{F}BXNwV?
+A seven-branch-set model, with vertex labels $0,\ldots,13$, is
+\[\{0\},\ \{1\},\ \{2\},\ \{3\},\ \{4,6\},\ \{5,7\},\ \{9,11\}.\]
+As an additional check, 200 outputs satisfy the one-edge contraction density condition
+\[e(G)-1-|N_G(u)\cap N_G(v)|\ge51\]
+for some edge $uv$. The resulting thirteen-vertex contraction has more than $5\cdot13-15$ edges and therefore contains a $K_7$ minor by Mader's theorem. The other six also have explicit branch-set models. This density check is a check of the outputs, not a fourth generation-time pruning component.
+
+\begin{proposition}\label{outputs}
+Every graph in the current 206-record output contains a $K_7$ minor. The outputs are pairwise nonisomorphic and edge-7-critical. In particular, none is a counterexample to \eqref{ineq}.
+\end{proposition}
+\begin{proof}
+The direct branch-set and graph-property checks described above establish the assertions for each of the 206 records.\end{proof}
+
+\section{The conclusion at order fourteen}
+Let $\mathcal T_{14}$ consist of the edge-7-critical graphs on fourteen vertices satisfying
+\begin{gather*}
+51\le e(G)\le55,\quad 7\le d_G(v)\le11\quad(v\in V(G)),\\
+\alpha(G)=3,\quad K_6\not\subseteq G,\quad\kappa(G)\ge7,
+\quad\overline G\text{ connected}.
+\end{gather*}
+The preceding mathematical arguments put every minor-minimal order-fourteen counterexample in this class.
+\begin{theorem}[Conditional order-fourteen conclusion]\label{conditional}
+Assume that the external order-thirteen catalogue is complete, and that the current generator produces a representative of every isomorphism class in $\mathcal T_{14}$. Then every graph of order at most fourteen satisfies \eqref{ineq}, and $n_0\ge15$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{reduction} reduces any counterexample through order fourteen to order thirteen or fourteen. The order-thirteen premise excludes the first case. In the second case the graph belongs to $\mathcal T_{14}$, hence is represented in the output by the coverage premise. Proposition~\ref{outputs} gives a $K_7$ minor, a contradiction.
+\end{proof}
+The finite certificate checks now cover both orders, but the coverage premise remains unresolved for the reasons in Section~4. Thus the conclusion $n_0\ge15$ is still conditional. No new upper bound on $n_0$ is obtained.
+
+\appendix
+\section{Earlier 434-output experiment}
+The current experiment is distinct from the earlier run with 10,000 partitions and 434 outputs. Its implementation, partition modulus and output family differ. We use only the 32,768-partition, 206-record experiment for the results in Section 5. The two totals cannot be combined, nor can their difference be interpreted as a measured pruning improvement without a comparison under identical search conditions.
+
+\section{Identification and checking of the computation}\label{identities}
+The current merged graph6 output has SHA-256
+\begin{quote}\small\ttfamily
+acc96b7394c133be0d51435a61824b944\\
+721b101fb8af42355968846dce36f8f
+\end{quote}
+with the two lines concatenated. The executable SHA-256 recorded in both production profiles is
+\begin{quote}\small\ttfamily
+8283ff9d232d8706f2dc5dc3fd8544fa9\\
+cbfc4cd40d2adae4423ccc6d6068a09.
+\end{quote}
+The terminal period is punctuation, not part of the digest. The earlier order-thirteen catalogue digest is
+\begin{quote}\small\ttfamily
+2ec8eafd16e48434890278a23476586182\\
+f4b138ccf4b9fe0dc2bad2146b1208.
+\end{quote}
+A reproducible minor check associates each graph6 row with seven lists of vertex labels. It checks the graph order, the branch sets and their adjacencies against that row. The model search and its check are logically separate: checking a positive model uses only the definition of a complete minor. Reproducing the full order bound additionally requires the source, build settings, production partition records, order-thirteen data and coverage argument. The revised order-thirteen filtered file has SHA-256
+\begin{quote}\small\ttfamily
+b86256bba9fd330f5fc83a26282b32c8dc\\
+3023600b7ca401ef313a1736d5aa2b
+\end{quote}
+with the two lines concatenated. The repository's \texttt{SHA256SUMS} covers the distributed source, data, certificates, reports and paper.
+
+The independent verifier uses Python's standard library only and does not import the generator or the minor search. It checks all 262 row-linked models and file hashes. Its extended mode checks chromatic number, every edge deletion, and all stated fourteen-vertex restrictions, including connectivity after each set of at most six vertex deletions. NetworkX~3.6.1 independently parses the full thirteen-vertex catalogue and both filtered files, and verifies pairwise nonisomorphism of the two selected families. Tests reject malformed, overlapping, disconnected and nonadjacent branch sets; colouring decisions were cross-checked against direct assignments on all 1,024 labelled graphs on five vertices, for each of one through five colours. Exact commands and machine-readable results are included in the repository. Neither these tests nor file hashes prove generation coverage.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{hadwiger} H. Hadwiger, \emph{\"Uber eine Klassifikation der Streckenkomplexe}, Vierteljahrsschrift der Naturforschenden Gesellschaft in Z\"urich 88 (1943), 133--142.
+\bibitem{openai} OpenAI, \emph{A counterexample to Hadwiger's conjecture}, preprint, 23 September 2026. \href{https://github.com/openai/math/blob/main/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026/paper.pdf}{OpenAI Math Release}.
+\bibitem{rst} N. Robertson, P. Seymour and R. Thomas, \emph{Hadwiger's conjecture for $K_6$-free graphs}, Combinatorica 13 (1993), 279--361.
+\bibitem{stehlik} M. Stehl\'{i}k, \emph{Critical graphs with connected complements}, J. Combin. Theory Ser. B 89 (2003), 189--194. Theorem~1 and Corollary~2. \href{https://pagesperso.g-scop.grenoble-inp.fr/~stehlikm/papers/Ste03.pdf}{Author manuscript}.
+\bibitem{connectivity} W. Mader, \emph{\"Uber trennende Eckenmengen in homomorphiekritischen Graphen}, Math. Ann. 175 (1968), 243--252.
+\bibitem{mader} W. Mader, \emph{Homomorphies\"atze f\"ur Graphen}, Math. Ann. 178 (1968), 154--168.
+\bibitem{stiebitz} M. Stiebitz and B. Toft, \emph{An abstract generalization of a map reduction theorem of Birkhoff}, J. Combin. Theory Ser. B 65 (1995), 165--185. \href{https://doi.org/10.1006/jctb.1995.1049}{doi:10.1006/jctb.1995.1049}. The high-degree conclusion is stated in the abstract; the $k=7$ instance is located precisely in~\cite[Section~2, p.~331, (D)]{kt}.
+\bibitem{kostochka} A. Kostochka and M. Yancey, \emph{Ore's conjecture on color-critical graphs is almost true}, J. Combin. Theory Ser. B 109 (2014), 73--101. Theorem~1 (Gallai), p.~74.
+\bibitem{roleksong} M. Rolek and Z.-X. Song, \emph{Coloring graphs with forbidden minors}, J. Combin. Theory Ser. B 127 (2017), 14--31. Theorems~1.8 and 2.1 (Mader). \href{https://sciences.ucf.edu/math/zxsong/wp-content/uploads/sites/13/2018/04/Coloring-graphs-with-forbidden-minors.pdf}{Author-hosted article}.
+\bibitem{kt} K. Kawarabayashi and B. Toft, \emph{Any 7-chromatic graph has $K_7$ or $K_{4,4}$ as a minor}, Combinatorica 25 (2005), 327--353. Section~2, p.~331, assertion (D). \href{https://doi.org/10.1007/s00493-005-0019-1}{doi:10.1007/s00493-005-0019-1}.
+\bibitem{nauty} B. D. McKay and A. Piperno, \emph{Practical graph isomorphism, II}, J. Symbolic Comput. 60 (2014), 94--112.
+\bibitem{lalonde} O. Lalonde, \emph{gencrit}, source code, commit \texttt{6bf7a836ec832b08c5053273b80b2ef240bd56ec}. \url{https://github.com/lalondeo/gencrit}.
+\bibitem{catalogue} B. D. McKay, \emph{Simple graphs: edge-critical graph data generated by Olivier Lalonde}. \url{https://users.cecs.anu.edu.au/~bdm/data/graphs.html}.
+\end{thebibliography}
+\endgroup
+\end{document}

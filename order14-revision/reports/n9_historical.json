@@ -1,0 +1,316 @@
+{
+  "completed": true,
+  "directory": "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725",
+  "seconds": 7.703,
+  "profile": {
+    "N": 9,
+    "J_edges": [
+      20,
+      22
+    ],
+    "J_degree": [
+      3,
+      5
+    ],
+    "J_connected": true,
+    "J_no_clique": 4,
+    "J_no_independent": 4,
+    "G_connectivity": 2,
+    "TARGET_CHI": 4
+  },
+  "counts": {
+    "G9": 274668,
+    "T_nocrit": 517,
+    "T_crit": 11
+  },
+  "reference_counts": {
+    "nocrit": 517,
+    "crit": 11
+  },
+  "canonical_missing": 0,
+  "canonical_extra": 0,
+  "witness_present": true,
+  "duplicate_isomorphism_classes": 0,
+  "runs": [
+    {
+      "group": "G9",
+      "shard": "0/5",
+      "count": 39706,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\g9_all.exe",
+        "9",
+        "0/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\G9\\G9_0-of-5.g6"
+      ],
+      "g6": "G9\\G9_0-of-5.g6",
+      "log": "G9\\G9_0-of-5.log",
+      "sha256": "7b23e29f1cdbb9ec79d96b8d9ec65b5c56981bd50cf4b397c81457a4f8ccfa47"
+    },
+    {
+      "group": "G9",
+      "shard": "1/5",
+      "count": 59341,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\g9_all.exe",
+        "9",
+        "1/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\G9\\G9_1-of-5.g6"
+      ],
+      "g6": "G9\\G9_1-of-5.g6",
+      "log": "G9\\G9_1-of-5.log",
+      "sha256": "a8e3153c2482332a241fd16c43a77a354d8ba1d68958bed592e772fa2c07a37b"
+    },
+    {
+      "group": "G9",
+      "shard": "2/5",
+      "count": 74157,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\g9_all.exe",
+        "9",
+        "2/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\G9\\G9_2-of-5.g6"
+      ],
+      "g6": "G9\\G9_2-of-5.g6",
+      "log": "G9\\G9_2-of-5.log",
+      "sha256": "444195d20219505be6498598b8eb81b15425edc8c609406049539dc64c4e5987"
+    },
+    {
+      "group": "G9",
+      "shard": "3/5",
+      "count": 74882,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\g9_all.exe",
+        "9",
+        "3/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\G9\\G9_3-of-5.g6"
+      ],
+      "g6": "G9\\G9_3-of-5.g6",
+      "log": "G9\\G9_3-of-5.log",
+      "sha256": "a012a6054db00aa90b362fd4366d49c0c7a6e2d99c84470974108ffb9653d541"
+    },
+    {
+      "group": "G9",
+      "shard": "4/5",
+      "count": 26582,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\g9_all.exe",
+        "9",
+        "4/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\G9\\G9_4-of-5.g6"
+      ],
+      "g6": "G9\\G9_4-of-5.g6",
+      "log": "G9\\G9_4-of-5.log",
+      "sha256": "fedb729120bb98e5a09294b41d1a66257353ebb99cea231ba9d527b5ff8e2d41"
+    },
+    {
+      "group": "T_nocrit",
+      "shard": "0/5",
+      "count": 73,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\Hadwiger_Gencrit_n9.exe",
+        "-k",
+        "-c",
+        "-d3",
+        "-D5",
+        "9",
+        "20:22",
+        "0/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\T_nocrit\\T_nocrit_0-of-5.g6"
+      ],
+      "g6": "T_nocrit\\T_nocrit_0-of-5.g6",
+      "log": "T_nocrit\\T_nocrit_0-of-5.log",
+      "sha256": "e38500ae7aa3e2784819f030348e879431d77811e1ef178b11e0e729dccae04e"
+    },
+    {
+      "group": "T_nocrit",
+      "shard": "1/5",
+      "count": 149,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\Hadwiger_Gencrit_n9.exe",
+        "-k",
+        "-c",
+        "-d3",
+        "-D5",
+        "9",
+        "20:22",
+        "1/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\T_nocrit\\T_nocrit_1-of-5.g6"
+      ],
+      "g6": "T_nocrit\\T_nocrit_1-of-5.g6",
+      "log": "T_nocrit\\T_nocrit_1-of-5.log",
+      "sha256": "51d4f795658dfcc50784456b4a375a1d0e26de5bc6b646804dce7efeb672a7bd"
+    },
+    {
+      "group": "T_nocrit",
+      "shard": "2/5",
+      "count": 117,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\Hadwiger_Gencrit_n9.exe",
+        "-k",
+        "-c",
+        "-d3",
+        "-D5",
+        "9",
+        "20:22",
+        "2/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\T_nocrit\\T_nocrit_2-of-5.g6"
+      ],
+      "g6": "T_nocrit\\T_nocrit_2-of-5.g6",
+      "log": "T_nocrit\\T_nocrit_2-of-5.log",
+      "sha256": "630bbc315533d1066d5171149a661393eab4d1536c51f1f8df6b3bfe263c3dbd"
+    },
+    {
+      "group": "T_nocrit",
+      "shard": "3/5",
+      "count": 56,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\Hadwiger_Gencrit_n9.exe",
+        "-k",
+        "-c",
+        "-d3",
+        "-D5",
+        "9",
+        "20:22",
+        "3/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\T_nocrit\\T_nocrit_3-of-5.g6"
+      ],
+      "g6": "T_nocrit\\T_nocrit_3-of-5.g6",
+      "log": "T_nocrit\\T_nocrit_3-of-5.log",
+      "sha256": "f3bdfd9b5a620aa236a286164a0c39b15201d6d83d54f6ae84d812df1d649f14"
+    },
+    {
+      "group": "T_nocrit",
+      "shard": "4/5",
+      "count": 122,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\Hadwiger_Gencrit_n9.exe",
+        "-k",
+        "-c",
+        "-d3",
+        "-D5",
+        "9",
+        "20:22",
+        "4/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\T_nocrit\\T_nocrit_4-of-5.g6"
+      ],
+      "g6": "T_nocrit\\T_nocrit_4-of-5.g6",
+      "log": "T_nocrit\\T_nocrit_4-of-5.log",
+      "sha256": "f06a868fb1247a2f1c322913c8a5bccf9127f3066232c37bd0993a9e6fcb4d02"
+    },
+    {
+      "group": "T_crit",
+      "shard": "0/5",
+      "count": 0,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\Hadwiger_Gencrit_n9.exe",
+        "--crit",
+        "-k",
+        "-c",
+        "-d3",
+        "-D5",
+        "9",
+        "20:22",
+        "0/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\T_crit\\T_crit_0-of-5.g6"
+      ],
+      "g6": "T_crit\\T_crit_0-of-5.g6",
+      "log": "T_crit\\T_crit_0-of-5.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "T_crit",
+      "shard": "1/5",
+      "count": 8,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\Hadwiger_Gencrit_n9.exe",
+        "--crit",
+        "-k",
+        "-c",
+        "-d3",
+        "-D5",
+        "9",
+        "20:22",
+        "1/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\T_crit\\T_crit_1-of-5.g6"
+      ],
+      "g6": "T_crit\\T_crit_1-of-5.g6",
+      "log": "T_crit\\T_crit_1-of-5.log",
+      "sha256": "2bf2bc719007f55d5cd393fe2c680785eafb622fa9f2a16a8f0cff48ff595e5e"
+    },
+    {
+      "group": "T_crit",
+      "shard": "2/5",
+      "count": 2,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\Hadwiger_Gencrit_n9.exe",
+        "--crit",
+        "-k",
+        "-c",
+        "-d3",
+        "-D5",
+        "9",
+        "20:22",
+        "2/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\T_crit\\T_crit_2-of-5.g6"
+      ],
+      "g6": "T_crit\\T_crit_2-of-5.g6",
+      "log": "T_crit\\T_crit_2-of-5.log",
+      "sha256": "32e37a95678b110e6a693bdfd7aca36608b457d96ae6b13145d28aeebe047d6b"
+    },
+    {
+      "group": "T_crit",
+      "shard": "3/5",
+      "count": 1,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\Hadwiger_Gencrit_n9.exe",
+        "--crit",
+        "-k",
+        "-c",
+        "-d3",
+        "-D5",
+        "9",
+        "20:22",
+        "3/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\T_crit\\T_crit_3-of-5.g6"
+      ],
+      "g6": "T_crit\\T_crit_3-of-5.g6",
+      "log": "T_crit\\T_crit_3-of-5.log",
+      "sha256": "418074f3e536c13dd4f3920adc03ed8c7b7d6b8afa7913b17b0608f9ea6cdd44"
+    },
+    {
+      "group": "T_crit",
+      "shard": "4/5",
+      "count": 0,
+      "exit_code": 0,
+      "command": [
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\bin\\n9\\Hadwiger_Gencrit_n9.exe",
+        "--crit",
+        "-k",
+        "-c",
+        "-d3",
+        "-D5",
+        "9",
+        "20:22",
+        "4/5",
+        "E:\\Codex\\Gencrit\\Hadwiger_Gencrit\\runs\\n9-five-shards-20261005-100725\\T_crit\\T_crit_4-of-5.g6"
+      ],
+      "g6": "T_crit\\T_crit_4-of-5.g6",
+      "log": "T_crit\\T_crit_4-of-5.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

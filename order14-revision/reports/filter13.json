@@ -1,0 +1,41 @@
+{
+  "catalogue_count": 25355,
+  "catalogue_sha256": "2ec8eafd16e48434890278a23476586182f4b138ccf4b9fe0dc2bad2146b1208",
+  "edge_window_only": {
+    "46": 18,
+    "47": 59,
+    "48": 590,
+    "49": 888,
+    "50": 7452
+  },
+  "old_46_50_min_degree_7": 57,
+  "revised_47_50_min_degree_7": 56,
+  "revised_edges": {
+    "47": 2,
+    "48": 17,
+    "49": 15,
+    "50": 22
+  },
+  "removed": [
+    {
+      "catalogue_row": 10027,
+      "graph6": "LQhTVh]|Q|\\Yni",
+      "edges": 46,
+      "degrees": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        8
+      ]
+    }
+  ]
+}

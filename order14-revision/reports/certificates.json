@@ -1,0 +1,27 @@
+[
+  {
+    "order": 13,
+    "records": 56,
+    "valid_K7_models": 56,
+    "sha256": "b86256bba9fd330f5fc83a26282b32c8dc3023600b7ca401ef313a1736d5aa2b",
+    "edges": {
+      "47": 2,
+      "48": 17,
+      "49": 15,
+      "50": 22
+    },
+    "full_graph_property_checks": false
+  },
+  {
+    "order": 14,
+    "records": 206,
+    "valid_K7_models": 206,
+    "sha256": "acc96b7394c133be0d51435a61824b944721b101fb8af42355968846dce36f8f",
+    "edges": {
+      "53": 6,
+      "54": 30,
+      "55": 170
+    },
+    "full_graph_property_checks": false
+  }
+]

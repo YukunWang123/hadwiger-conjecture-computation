@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-11-17T22:10:48.000638+00:00",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "scripts/filter13.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.345,
+      "stdout": "{\n  \"catalogue_count\": 25355,\n  \"catalogue_sha256\": \"2ec8eafd16e48434890278a23476586182f4b138ccf4b9fe0dc2bad2146b1208\",\n  \"edge_window_only\": {\n    \"46\": 18,\n    \"47\": 59,\n    \"48\": 590,\n    \"49\": 888,\n    \"50\": 7452\n  },\n  \"old_46_50_min_degree_7\": 57,\n  \"revised_47_50_min_degree_7\": 56,\n  \"revised_edges\": {\n    \"47\": 2,\n    \"48\": 17,\n    \"49\": 15,\n    \"50\": 22\n  },\n  \"removed\": [\n    {\n      \"catalogue_row\": 10027,\n      \"graph6\": \"LQhTVh]|Q|\\\\Yni\",\n      \"edges\": 46,\n      \"degrees\": [\n        7,\n        7,\n        7,\n        7,\n        7,\n        7,\n        7,\n        7,\n        7,\n        7,\n        7,\n        7,\n        8\n      ]\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/test_verify.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.218,
+      "stdout": "",
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.087s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify.py",
+        "--full",
+        "--report",
+        "reports/verification.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 10.265,
+      "stdout": "[\n  {\n    \"order\": 13,\n    \"records\": 56,\n    \"valid_K7_models\": 56,\n    \"sha256\": \"b86256bba9fd330f5fc83a26282b32c8dc3023600b7ca401ef313a1736d5aa2b\",\n    \"edges\": {\n      \"47\": 2,\n      \"48\": 17,\n      \"49\": 15,\n      \"50\": 22\n    },\n    \"full_graph_property_checks\": true\n  },\n  {\n    \"order\": 14,\n    \"records\": 206,\n    \"valid_K7_models\": 206,\n    \"sha256\": \"acc96b7394c133be0d51435a61824b944721b101fb8af42355968846dce36f8f\",\n    \"edges\": {\n      \"53\": 6,\n      \"54\": 30,\n      \"55\": 170\n    },\n    \"full_graph_property_checks\": true\n  }\n]\n\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -60,3 +60,9 @@ The project also investigates cases with independence number α(G)=2 where addit
 ## Status
 
 This repository is currently being organised and documented as part of an undergraduate research project.
+
+## Revised order-13/14 paper and verification package
+
+See [order14-revision](order14-revision/) for the revised PDF and complete LaTeX, corrected order-13 filtering (56 graphs), the supplied 206 order-14 graphs, all 262 independently verified K7 branch-set certificates, verification scripts, provenance and actual test reports.
+
+The order-14 theorem remains conditional on generator coverage. The complete historical production engineering archive is deferred; the available source audit is not a buildable reproduction of that enumeration.

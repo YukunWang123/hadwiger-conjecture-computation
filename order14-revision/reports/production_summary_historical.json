@@ -1,0 +1,114 @@
+{
+  "root": "E:\\Codex\\Gencrit\\CloudCalculateResult",
+  "complete": true,
+  "modulus": 32768,
+  "total": {
+    "logs": 32768,
+    "completed": 32768,
+    "invalid": 0,
+    "nonempty_shards": 101,
+    "graphs": 206,
+    "counters": {
+      "C": 937962303026,
+      "C1": 811636402,
+      "C2": 550514982449,
+      "C3": 144654702,
+      "C4": 386491029473,
+      "prune_entries": 95999260838,
+      "preprune_entries": 841963042188,
+      "crit_calls": 95042969734,
+      "pre_calls": 462262382841
+    },
+    "rejected_callbacks": 551471273553,
+    "elapsed_seconds": "76021644.80",
+    "geng_cpu_seconds": "76019861.71"
+  },
+  "servers": {
+    "HadwigerResearch_Server1\\HadwigerResearch_Server1": {
+      "logs": 16384,
+      "completed": 16384,
+      "invalid": 0,
+      "nonempty_shards": 51,
+      "graphs": 91,
+      "counters": {
+        "C": 456056369724,
+        "C1": 421391616,
+        "C2": 265701429778,
+        "C3": 74464170,
+        "C4": 189859084160,
+        "prune_entries": 47453470886,
+        "preprune_entries": 408602898838,
+        "crit_calls": 46957615100,
+        "pre_calls": 222053157845
+      },
+      "rejected_callbacks": 266197285564,
+      "elapsed_seconds": "37906120.57",
+      "geng_cpu_seconds": "37905210.00"
+    },
+    "HadwigerResearch_Server2\\HadwigerResearch_Server2": {
+      "logs": 16384,
+      "completed": 16384,
+      "invalid": 0,
+      "nonempty_shards": 50,
+      "graphs": 115,
+      "counters": {
+        "C": 481905933302,
+        "C1": 390244786,
+        "C2": 284813552671,
+        "C3": 70190532,
+        "C4": 196631945313,
+        "prune_entries": 48545789952,
+        "preprune_entries": 433360143350,
+        "crit_calls": 48085354634,
+        "pre_calls": 240209224996
+      },
+      "rejected_callbacks": 285273987989,
+      "elapsed_seconds": "38115524.23",
+      "geng_cpu_seconds": "38114651.71"
+    }
+  },
+  "missing_shards": [],
+  "duplicate_shards": [],
+  "invalid_shards": [],
+  "consistency_issues": [],
+  "profiles": {
+    "E:\\Codex\\Gencrit\\CloudCalculateResult\\HadwigerResearch_Server1\\HadwigerResearch_Server1": {
+      "Last": 16383,
+      "Exe": "C:\\HadwigerResearch_Server1\\Hadwiger_Gencrit_CHI7.exe",
+      "SHA256": "8283FF9D232D8706F2DC5DC3FD8544FA9CBFC4CD40D2ADAE4423CCC6D6068A09",
+      "First": 0,
+      "Arguments": "--crit -k -c -d2 -D6 14 36:40",
+      "Modulus": 32768
+    },
+    "E:\\Codex\\Gencrit\\CloudCalculateResult\\HadwigerResearch_Server2\\HadwigerResearch_Server2": {
+      "Last": 32767,
+      "Exe": "C:\\HadwigerResearch_Server2\\Hadwiger_Gencrit_CHI7.exe",
+      "SHA256": "8283FF9D232D8706F2DC5DC3FD8544FA9CBFC4CD40D2ADAE4423CCC6D6068A09",
+      "First": 16384,
+      "Arguments": "--crit -k -c -d2 -D6 14 36:40",
+      "Modulus": 32768
+    }
+  },
+  "ignored_attempt_directories": [
+    "E:\\Codex\\Gencrit\\CloudCalculateResult\\HadwigerResearch_Server1\\HadwigerResearch_Server1\\.attempts",
+    "E:\\Codex\\Gencrit\\CloudCalculateResult\\HadwigerResearch_Server2\\HadwigerResearch_Server2\\.attempts"
+  ],
+  "ignored_foreign_logs": [],
+  "output": "E:\\Codex\\Gencrit\\CloudCalculateResult\\HadwigerResearch_Crit_CHI7.g6",
+  "output_bytes": 3708,
+  "output_sha256": "acc96b7394c133be0d51435a61824b944721b101fb8af42355968846dce36f8f",
+  "output_records": 206,
+  "unique_graph6_records": 206,
+  "identical_duplicate_records": 0,
+  "deduplicated": false,
+  "graph_isomorphism_checked": false,
+  "counter_unit": "callback_visits",
+  "condition_meanings": {
+    "C": "全部 PRUNE/PREPRUNE 回调访问",
+    "C1": "补图连通度不满足阈值而拒绝",
+    "C2": "7色/边临界性及相关必要条件而拒绝（PRUNE与PREPRUNE合计）",
+    "C3": "搜索图中 K4 或 Independent_6 禁用子图而拒绝",
+    "C4": "本次回调放行（包含中间图，不是最终输出图数）"
+  },
+  "processing_seconds": 257.062
+}

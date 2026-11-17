@@ -1,0 +1,23 @@
+{
+  "networkx": "3.6.1",
+  "families": [
+    {
+      "file": "crit_13_7.g6",
+      "parsed": 25355,
+      "pairwise_nonisomorphism_checked": false,
+      "equal_degree_sequence_pairs_tested": 0
+    },
+    {
+      "file": "order13.g6",
+      "parsed": 56,
+      "pairwise_nonisomorphism_checked": true,
+      "equal_degree_sequence_pairs_tested": 186
+    },
+    {
+      "file": "order14.g6",
+      "parsed": 206,
+      "pairwise_nonisomorphism_checked": true,
+      "equal_degree_sequence_pairs_tested": 2985
+    }
+  ]
+}
