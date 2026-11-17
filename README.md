@@ -65,4 +65,7 @@ This repository is currently being organised and documented as part of an underg
 
 See [order14-revision](order14-revision/) for the revised PDF and complete LaTeX, corrected order-13 filtering (56 graphs), the supplied 206 order-14 graphs, all 262 independently verified K7 branch-set certificates, verification scripts, provenance and actual test reports.
 
-The order-14 theorem remains conditional on generator coverage. The complete historical production engineering archive is deferred; the available source audit is not a buildable reproduction of that enumeration.
+The order-14 theorem remains conditional on generator coverage. The source archive has now been supplied and is available in [generator/](generator/), including adapted gencrit, upstream gencrit, nauty dependencies and licenses, build scripts and the n14 profile. See [archive status](generator/ARCHIVE_STATUS.md). Fresh build validation and source-to-production-binary identification remain pending.
+
+
+The paper and verification bundle under `order14-revision/` are the earlier dated snapshot; statements there about unavailable source are superseded by `generator/ARCHIVE_STATUS.md`. The coverage assumption remains unchanged.

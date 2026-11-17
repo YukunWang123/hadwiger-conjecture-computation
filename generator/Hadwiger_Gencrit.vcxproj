@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{90781F48-95AB-4547-8965-BC9D54F6AC53}</ProjectGuid><Keyword>Win32Proj</Keyword><RootNamespace>Hadwiger_Gencrit</RootNamespace><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet><UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries><UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup><NautyDir>$(ProjectDir)vendor\nauty\</NautyDir><OutDir>$(ProjectDir)bin\$(Platform)\$(Configuration)\</OutDir><IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\</IntDir><TargetChi Condition="'$(TargetChi)'==''">7</TargetChi><IndependentLimit Condition="'$(IndependentLimit)'==''">6</IndependentLimit><CritChecks Condition="'$(Configuration)'=='Debug'">CRIT_VERIFY_STATE;DEBUG</CritChecks><CritChecks Condition="'$(Configuration)'=='Release'">CRIT_VERIFY_STATE</CritChecks></PropertyGroup>
+  <Import Project="profiles\$(BuildProfile).props" Condition="'$(BuildProfile)'=='n14'" />
+  <ItemDefinitionGroup>
+    <ClCompile><WarningLevel>Level3</WarningLevel><SDLCheck>true</SDLCheck><DisableSpecificWarnings>4146;%(DisableSpecificWarnings)</DisableSpecificWarnings><CompileAs>CompileAsC</CompileAs><LanguageStandard_C>stdc17</LanguageStandard_C><AdditionalIncludeDirectories>$(NautyDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories><PreprocessorDefinitions>WORDSIZE=64;MAXN=64;_CRT_SECURE_NO_WARNINGS;TARGET_CHI=$(TargetChi);INDEPENDENT_LIMIT=$(IndependentLimit);$(CritChecks);%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions><DebugInformationFormat>ProgramDatabase</DebugInformationFormat><Optimization Condition="'$(Configuration)'=='Debug'">Disabled</Optimization><Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization></ClCompile>
+    <Link><SubSystem>Console</SubSystem><GenerateDebugInformation>true</GenerateDebugInformation></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="gencrit.c" /><ClCompile Include="main.c" /><ClCompile Include="research.c" /><ClCompile Include="geng_bridge.c" />
+    <ClCompile Include="$(NautyDir)nauty.c" /><ClCompile Include="$(NautyDir)nautil.c" /><ClCompile Include="$(NautyDir)naugraph.c" /><ClCompile Include="$(NautyDir)schreier.c" /><ClCompile Include="$(NautyDir)naurng.c" /><ClCompile Include="$(NautyDir)gtools.c" />
+  </ItemGroup>
+  <ItemGroup><ClInclude Include="research.h" /><ClInclude Include="gencrit.h" /></ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
+

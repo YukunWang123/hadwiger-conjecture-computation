@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/lalondeo/gencrit",
+  "branch": "main",
+  "commit": "6bf7a836ec832b08c5053273b80b2ef240bd56ec",
+  "commit_date_utc": "2024-01-19T23:25:24Z",
+  "releases": [],
+  "tags": [],
+  "download_url": "https://codeload.github.com/lalondeo/gencrit/zip/6bf7a836ec832b08c5053273b80b2ef240bd56ec",
+  "downloaded_at_utc": "2026-09-28T23:03:57.144820+00:00",
+  "archive_sha256": "c45415edb5b1919f8bbec6474a37637cf12f451afdf65012413588a422c7cc73",
+  "file_sha256": {
+    "LICENSE": "6a59932c92265dd5e48074bccf5211f35f1b49a147f3c02f9f12732d0c236d9d",
+    "README.md": "0464621a2a4aa49c074d492416b2e8c612e19cd3e510b7ffb39299adb22457a0",
+    "gencrit.c": "f22584972a98ad1ad3f217338fcaedb8c64e251e3ed6761ee149b05dfc9c4a16"
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TargetChi>7</TargetChi>
+    <IndependentLimit>6</IndependentLimit>
+    <TargetName>Hadwiger_Gencrit_n14</TargetName>
+    <OutDir Condition="'$(Configuration)'=='Release'">$(ProjectDir)bin\n14\</OutDir>
+    <OutDir Condition="'$(Configuration)'!='Release'">$(ProjectDir)bin\n14\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)obj\profiles\n14\$(Configuration)\</IntDir>
+    <CritChecks Condition="'$(Configuration)'=='Release'">CRIT_VERIFY_STATE</CritChecks>
+  </PropertyGroup>
+</Project>

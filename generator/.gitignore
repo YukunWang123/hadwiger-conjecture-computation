@@ -1,0 +1,37 @@
+# Visual Studio and build output
+.vs/
+bin/
+obj/
+*.vcxproj.user
+*.suo
+*.user
+*.sdf
+*.VC.db
+*.VC.opendb
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.lib
+*.exp
+*.tlog
+
+# Generated graph runs and local scheduler state
+runs/
+active-profile.json
+*.g6
+*.s6
+*.log
+*.stdout.txt
+**/.chi7-state/
+**/.attempts/
+*.tmp
+*.bak
+*.zip
+
+# Python and local OS caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
