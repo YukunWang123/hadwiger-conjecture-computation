@@ -1,5 +1,7 @@
 # Hadwiger orders 13 and 14: revised paper and verification package
 
+> **Repository status update (11 December 2026).** This folder is a **17 November 2026 verification and paper snapshot**. The **complete supplied adapted generator source and vendored nauty/gencrit build dependencies** were added separately under [`../generator/`](../generator/) later that day, superseding statements below that the full generator source was unavailable. See [the generator archive status](../generator/ARCHIVE_STATUS.md). A fresh compiler build and proof that the supplied source corresponds exactly to the historical production binary remain outstanding. This repository's manuscript may not match later locally edited author drafts; do not confuse this snapshot with the final paper. The finite certificates validate the 56 + 206 archived graph6 records, not automatically the universe of all qualifying graphs.
+
 Revision date: 17 November 2026. This directory supplements the pre-existing
 repository; it does not replace the C programs in the repository's `src/`.
 

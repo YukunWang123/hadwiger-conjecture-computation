@@ -1,71 +1,45 @@
-# Computational Investigation of Hadwiger's Conjecture
+# Hadwiger's Inequality — Computational Investigation Through Order 14
 
-## Overview
+Research code, finite graph data, certificates, and reproducibility materials for a computational investigation of the smallest potential counterexample to Hadwiger's inequality,
+\(\chi(G)\le h(G)\), through graphs of order fourteen.
 
-This repository contains the computational component of my undergraduate research project on Hadwiger's Conjecture.
+**Start here:** the **November 2026 order-14 generator** lives in [`generator/`](generator/). The older [`src/`](src/) contains code from the earlier undergraduate research phase; it is **not** the production `gencrit` generator used for the 32,768-shard order-14 study.
 
-Hadwiger's Conjecture states that every graph with chromatic number at least t contains the complete graph Kt as a minor. The conjecture is known for t<=6, while the case t=7 remains open.
+## Repository map
 
-This project investigates small cases of the conjecture computationally. The main approach combines graph generation, colouring algorithms, clique detection, and clique-minor detection, with the computational tools implemented primarily in C.
+| Path | Purpose |
+|---|---|
+| [`generator/`](generator/) | Supplied adapted `gencrit` + `nauty/geng` source, Visual Studio build scripts, order-14 profile, and cloud partition scheduler. |
+| [`generator/README.md`](generator/README.md) | Build instructions, exact generator options, profile, and partition commands. |
+| [`generator/docs/GENCRIT_CHANGES.md`](generator/docs/GENCRIT_CHANGES.md) | Adaptations to the upstream `gencrit` implementation, including bit width and colouring-cache handling. |
+| [`order14-revision/`](order14-revision/) | November 17 paper/verification snapshot, order-13 catalogue and filtered data, order-14 graph6 outputs, and row-linked `K_7` minor certificates. |
+| [`order14-revision/scripts/verify.py`](order14-revision/scripts/verify.py) | Independent certificate and graph-property verifier (Python standard library). |
+| [`order14-revision/source-audit/COVERAGE.md`](order14-revision/source-audit/COVERAGE.md) | Earlier source-level coverage audit; read together with the subsequently supplied full source in `generator/`. |
+| [`src/`](src/) and [`results/`](results/) | Earlier undergraduate research-phase code and results, retained for provenance. |
 
-## Research Objectives
+## Finite data and verification
 
-The main objectives of the project are to:
+The archived order-13 edge-7-critical catalogue contains **25,355** graph6 records. Filtering to **47–50 edges** and minimum degree seven yields **56** records. The archived order-14 run contains **206** graph6 records (6 with 53 edges, 30 with 54, 170 with 55). Independent checks recorded in the accompanying package verify an explicit `K_7` minor model for **each of these 262 graph records**.
 
-- investigate small potential counterexamples to Hadwiger's Conjecture computationally;
-- generate graphs satisfying relevant theoretical constraints;
-- use colouring algorithms to identify and eliminate graphs that do not satisfy the required chromatic conditions;
-- detect complete subgraphs and complete graph minors;
-- investigate restricted cases of the conjecture, including graphs with independence number 2.
+From `order14-revision/`, with Python 3.10+:
 
-## Computational Methods
+```sh
+python scripts/check_hashes.py
+python scripts/filter13.py
+python scripts/verify.py --full
+python scripts/test_verify.py
+```
 
-The project uses several graph-theoretic and computational techniques, including:
+For the generation software itself, see [the generator README](generator/README.md) and [source archive status](generator/ARCHIVE_STATUS.md). The 32,768-shard computation and historical binary have not been freshly reproduced in this repository; historical counts are not a substitute for source-to-binary provenance or an independent completeness check.
 
-- graph generation using `nauty/geng`;
-- graph representation and processing in `graph6` format;
-- colouring algorithms;
-- clique detection;
-- clique-minor detection;
-- computational enumeration of large collections of graphs.
+## Paper version and statement scope
 
-## Implementation
+**Version notice (December 2026):** the committed [`order14-revision/paper/paper.tex`](order14-revision/paper/paper.tex) and [PDF](order14-revision/paper/paper.pdf) are the **November 17 repository snapshot**, not necessarily the author's latest locally revised PDF. The later draft's Theorem 6.1 and other changes have **not** been synchronized to these files. Avoid treating this repository snapshot as the final manuscript.
 
-The computational tools are implemented primarily in C.
+The verified finite data establish the `K_7`-minor claims for the listed graph6 records. Extending that verification to a universal bound on counterexample order requires that every necessary graph be covered by the generation and filtering pipeline; this is discussed in the paper and audit.
 
-`nauty/geng` is used to generate graphs efficiently, while custom C programs are used to process the generated graphs, apply colouring algorithms, detect cliques, and search for clique minors.
+## Third-party software and provenance
 
-The programs are designed to handle large collections of graphs and to reduce the search space by eliminating graphs that cannot satisfy the required conditions.
+The `generator/vendor/` folder contains source files for `nauty` and upstream `gencrit` with their attribution and license notices. See [`generator/docs/`](generator/docs/) and [`order14-revision/PROVENANCE.md`](order14-revision/PROVENANCE.md). No new blanket license is asserted over third-party code, research data, or the manuscript.
 
-## Research Scope
-
-A major focus of the project is the t=7 case of Hadwiger's Conjecture, which is the first unresolved case of the conjecture.
-
-The project also investigates cases with independence number α(G)=2 where additional structural information can be used to study higher values of t.
-
-## Repository Structure
-
-- `src/` — C source code for graph processing, colouring, clique detection, and minor detection
-- `results/` — computational results and summary tables
-- `docs/` — mathematical background and computational methodology
-- `examples/` — small example graphs and input files
-
-## Tools and Technologies
-
-- C
-- `nauty/geng`
-- graph6
-- Visual Studio
-
-## Status
-
-This repository is currently being organised and documented as part of an undergraduate research project.
-
-## Revised order-13/14 paper and verification package
-
-See [order14-revision](order14-revision/) for the revised PDF and complete LaTeX, corrected order-13 filtering (56 graphs), the supplied 206 order-14 graphs, all 262 independently verified K7 branch-set certificates, verification scripts, provenance and actual test reports.
-
-The order-14 theorem remains conditional on generator coverage. The source archive has now been supplied and is available in [generator/](generator/), including adapted gencrit, upstream gencrit, nauty dependencies and licenses, build scripts and the n14 profile. See [archive status](generator/ARCHIVE_STATUS.md). Fresh build validation and source-to-production-binary identification remain pending.
-
-
-The paper and verification bundle under `order14-revision/` are the earlier dated snapshot; statements there about unavailable source are superseded by `generator/ARCHIVE_STATUS.md`. The coverage assumption remains unchanged.
+For a research citation or reproduction, please specify the exact Git commit and data hashes, rather than referring only to the moving default branch.
